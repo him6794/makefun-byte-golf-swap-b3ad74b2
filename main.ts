@@ -1,3 +1,5 @@
-const{readFileSync:r,writeFileSync:w,mkdirSync:m,readdirSync:d}=require("fs")
-const i=process.env.MAKEFUN_INPUT_DIR||"/input",o=process.env.MAKEFUN_OUTPUT_DIR||"/output",p=i+"/"+d(i)[0]
-m(o,{recursive:!0});w(o+"/"+p.slice(p.lastIndexOf("/")+1,-3)+".out",r(p,"utf8").split("\n").map(s=>s.replace(/([\s\S])([\s\S])/gu,"$2$1")).join("\n"))
+const{readdirSync:ls,readFileSync:rd,writeFileSync:wr,mkdirSync:mk}=require("node:fs")
+const inp=process.env.MAKEFUN_INPUT_DIR||"/input",out=process.env.MAKEFUN_OUTPUT_DIR||"/output",file=inp+"/"+ls(inp).find(f=>f.endsWith(".in"))
+mk(out,{recursive:!0})
+const target=out+"/"+file.slice(file.lastIndexOf("/")+1,-3)+".out"
+wr(target,rd(file,"utf8").split("\n").map(l=>l.replace(/([\s\S])([\s\S])/gu,"$2$1")).join("\n"))
